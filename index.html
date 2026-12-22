@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HexPipeLabs — Public-Registry Market Intelligence Datasets &amp; Developer Data APIs</title>
-  <meta name="description" content="Developer data platform delivering structured US SEC EDGAR Form D datasets, European Commission CORDIS grant records, US Treasury contract feeds, and REST APIs from 100% public registries." />
+  <title>HexPipeLabs — Public-Registry Financial &amp; R&amp;D Market Intelligence API &amp; Datasets</title>
+  <meta name="description" content="Standalone developer REST API and non-contact public government financial &amp; R&amp;D research datasets from US SEC EDGAR Form D, European Commission CORDIS, and US Treasury USAspending.gov." />
   <style>
     :root {
       --bg: #080b12;
@@ -34,7 +34,7 @@
     header {
       position: sticky; top: 0; z-index: 20;
       backdrop-filter: blur(12px);
-      background: rgba(8,11,18,0.82);
+      background: rgba(8,11,18,0.84);
       border-bottom: 1px solid var(--border);
     }
     .nav {
@@ -76,11 +76,11 @@
       color: var(--accent); font-size: 0.82rem; font-weight: 600; margin-bottom: 22px;
     }
     .hero h1 {
-      font-size: clamp(2.1rem, 4.6vw, 3.45rem);
+      font-size: clamp(2.1rem, 4.5vw, 3.35rem);
       line-height: 1.12; letter-spacing: -0.03em; max-width: 860px; margin: 0 auto 20px;
     }
     .hero p {
-      color: var(--muted); font-size: 1.08rem; max-width: 680px; margin: 0 auto 32px;
+      color: var(--muted); font-size: 1.07rem; max-width: 690px; margin: 0 auto 32px;
     }
     .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
     .stats {
@@ -90,16 +90,15 @@
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 20px; text-align: left;
     }
-    .stat strong { display: block; font-size: 1.5rem; color: #fff; letter-spacing: -0.02em; }
+    .stat strong { display: block; font-size: 1.45rem; color: #fff; letter-spacing: -0.02em; }
     .stat span { color: var(--muted); font-size: 0.85rem; }
 
     section { padding: 64px 0; border-top: 1px solid rgba(31,42,64,0.6); }
     .section-head { margin-bottom: 34px; }
     .section-head h2 { font-size: 1.9rem; letter-spacing: -0.025em; margin-bottom: 8px; }
-    .section-head p { color: var(--muted); max-width: 660px; }
+    .section-head p { color: var(--muted); max-width: 680px; }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
     .card {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 26px;
@@ -110,17 +109,17 @@
       box-shadow: 0 0 36px rgba(0,229,255,0.08);
     }
     .badge {
-      display: inline-block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+      display: inline-block; font-size: 0.74rem; font-weight: 700; text-transform: uppercase;
       letter-spacing: 0.06em; padding: 4px 10px; border-radius: 999px;
       background: rgba(124,92,255,0.18); color: #c4b5fd; margin-bottom: 12px; width: fit-content;
     }
     .badge-live { background: rgba(16,185,129,0.16); color: #6ee7b7; }
     .price { font-size: 2rem; font-weight: 800; color: #fff; margin: 10px 0 6px; }
     .price small { font-size: 0.9rem; font-weight: 500; color: var(--muted); }
-    .card h3 { font-size: 1.18rem; margin-bottom: 8px; color: #fff; }
-    .card p { color: var(--muted); font-size: 0.93rem; margin-bottom: 16px; }
+    .card h3 { font-size: 1.15rem; margin-bottom: 8px; color: #fff; }
+    .card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 16px; }
     .features { list-style: none; margin-bottom: 22px; display: grid; gap: 8px; }
-    .features li { font-size: 0.9rem; color: #c7d4ea; padding-left: 20px; position: relative; }
+    .features li { font-size: 0.89rem; color: #c7d4ea; padding-left: 20px; position: relative; }
     .features li::before {
       content: "✓"; color: var(--green); font-weight: 800; position: absolute; left: 0;
     }
@@ -143,8 +142,8 @@
     }
     .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
 
-    @media (max-width: 860px) {
-      .stats, .grid-2, .grid-3, .legal-grid { grid-template-columns: 1fr; }
+    @media (max-width: 900px) {
+      .stats, .grid-3, .legal-grid { grid-template-columns: 1fr; }
       .nav-links a:not(.btn) { display: none; }
     }
   </style>
@@ -157,11 +156,11 @@
         <span>HexPipeLabs</span>
       </div>
       <nav class="nav-links">
-        <a href="#products">Products &amp; Pricing</a>
-        <a href="#api">Live REST API</a>
-        <a href="#apify">Apify Scrapers</a>
-        <a href="#policies">Compliance &amp; Policies</a>
-        <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_RDHoKJfc7Trd5c6VEfxGBFkMVIaANC4JSemVV2m1XVn">Buy Now</a>
+        <a href="#products">Software &amp; Datasets</a>
+        <a href="#api">REST API Docs</a>
+        <a href="#registries">Open Registries</a>
+        <a href="#policies">Compliance &amp; Terms</a>
+        <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_RDHoKJfc7Trd5c6VEfxGBFkMVIaANC4JSemVV2m1XVn">Get Access</a>
       </nav>
     </div>
   </header>
@@ -169,22 +168,22 @@
   <main>
     <section class="hero" style="border-top:none;">
       <div class="container">
-        <div class="pill">100% Open Government Registries &amp; Public Web Metadata • Automated Digital Delivery</div>
-        <h1>Structured Public-Registry Datasets &amp; Developer Data APIs</h1>
+        <div class="pill">100% Open Government Registries • Non-Contact Financial &amp; R&amp;D Analytics</div>
+        <h1>Public-Registry Financial &amp; R&amp;D Intelligence API and Datasets</h1>
         <p>
-          HexPipeLabs is a developer data platform providing clean, structured datasets and REST APIs
-          compiled strictly from official public government registries (US SEC EDGAR Form D, European
-          Commission CORDIS, US Treasury USAspending.gov, US FMC) and publicly accessible business metadata.
+          HexPipeLabs builds standalone developer API software and structured, non-contact market research
+          datasets normalized from official open government registries: US SEC EDGAR Form D venture filings,
+          European Commission CORDIS R&amp;D grants, and US Treasury USAspending.gov procurement records.
         </p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_RDHoKJfc7Trd5c6VEfxGBFkMVIaANC4JSemVV2m1XVn">View Products &amp; Checkout</a>
-          <a class="btn btn-secondary" href="https://apify.com/hexlabs" target="_blank" rel="noopener">Run Free Live Scrapers on Apify</a>
+          <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_RDHoKJfc7Trd5c6VEfxGBFkMVIaANC4JSemVV2m1XVn">View Plans &amp; Checkout</a>
+          <a class="btn btn-secondary" href="#api">Read REST API Docs</a>
         </div>
         <div class="stats">
-          <div class="stat"><strong>4 Formats</strong><span>CSV, Interactive HTML, MD &amp; TXT</span></div>
-          <div class="stat"><strong>Instant Access</strong><span>Auto ZIP downloads &amp; API keys via Polar</span></div>
-          <div class="stat"><strong>5 Public Actors</strong><span>Live Pay-Per-Event scrapers on Apify Store</span></div>
-          <div class="stat"><strong>48h Setup</strong><span>Dedicated public-data connector packages</span></div>
+          <div class="stat"><strong>Non-Contact Only</strong><span>Zero personal PII or contact directories</span></div>
+          <div class="stat"><strong>4 Export Formats</strong><span>Normalized CSV, Interactive HTML, MD &amp; TXT</span></div>
+          <div class="stat"><strong>Instant Access</strong><span>Automated license keys &amp; downloads via Polar</span></div>
+          <div class="stat"><strong>Official Sources</strong><span>SEC EDGAR, EU CORDIS &amp; US Treasury APIs</span></div>
         </div>
       </div>
     </section>
@@ -192,73 +191,57 @@
     <section id="products">
       <div class="container">
         <div class="section-head">
-          <h2>Products &amp; Transparent USD Pricing</h2>
-          <p>Secure global checkout handled by Polar.sh (Merchant of Record) with instant digital fulfillment, automated license keys, and tax-compliant invoices.</p>
+          <h2>Standalone Software &amp; Non-Contact Research Datasets</h2>
+          <p>All products are 100% automated digital software licenses or structured non-contact financial &amp; R&amp;D datasets fulfilled instantly via Polar.sh.</p>
         </div>
 
-        <div class="grid-2">
+        <div class="grid-3">
           <div class="card featured">
             <div>
-              <span class="badge badge-live">Instant Download Pack</span>
-              <h3>US SEC Form D Freshly Funded Startups Pack (100 Companies)</h3>
-              <div class="price">$79 <small>one-time USD</small></div>
-              <p>100 freshly funded US operating startups extracted directly from live SEC EDGAR Form D filings ($1.76B+ combined capital raised).</p>
-              <ul class="features">
-                <li>Exact USD raised, offering size, filing date &amp; official SEC URL</li>
-                <li>Named founders &amp; executives, HQ city/state &amp; business phone</li>
-                <li>CRM-ready UTF-8 CSV + Interactive Dark-Mode HTML Dashboard + MD/TXT</li>
-                <li>Instant ZIP download delivered automatically via Polar.sh</li>
-              </ul>
-            </div>
-            <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_RDHoKJfc7Trd5c6VEfxGBFkMVIaANC4JSemVV2m1XVn">Get US SEC Form D Pack ($79)</a>
-          </div>
-
-          <div class="card">
-            <div>
-              <span class="badge badge-live">Instant Download Pack</span>
-              <h3>EU EIC Grant Deep-Tech Startups Pack (50 Funded Companies)</h3>
-              <div class="price">$49 <small>one-time USD</small></div>
-              <p>50 newly funded European deep-tech &amp; SaaS companies awarded €250k–€2.5M non-dilutive European Commission EIC Accelerator grants.</p>
-              <ul class="features">
-                <li>Official CORDIS grant amounts, project summary &amp; country</li>
-                <li>Company websites, verified business emails &amp; domain signals</li>
-                <li>Delivered as CSV + Interactive HTML Dashboard + Markdown + TXT</li>
-                <li>Instant ZIP download delivered automatically via Polar.sh</li>
-              </ul>
-            </div>
-            <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_RDHoKJfc7Trd5c6VEfxGBFkMVIaANC4JSemVV2m1XVn">Get EU EIC Startups Pack ($49)</a>
-          </div>
-
-          <div class="card">
-            <div>
-              <span class="badge">Subscription API</span>
-              <h3>HexPipeLabs B2B Data API — Starter Access</h3>
+              <span class="badge">Developer Software API</span>
+              <h3>HexPipeLabs Public-Registry Market Intelligence API</h3>
               <div class="price">$29 <small>/ month USD</small></div>
-              <p>Automated live JSON &amp; CSV REST API with 10,000 monthly credits and instant Polar License Key provisioning (<code>HEXPIPE-...</code>).</p>
+              <p>Standalone REST API software delivering normalized real-time JSON &amp; CSV feeds from official public government financial and procurement registries.</p>
               <ul class="features">
-                <li>Live endpoints: SEC Form D, ATS Hiring Jobs, US Federal Awards</li>
-                <li>Shopify &amp; WooCommerce store catalog &amp; ad-pixel enrichment</li>
-                <li>1-click CSV &amp; JSON responses ready for Clay, n8n, Make &amp; CRMs</li>
-                <li>Cancel anytime directly from the Polar customer portal</li>
+                <li>10,000 monthly API credits with instant Polar License Key (<code>HEXPIPE-...</code>)</li>
+                <li>Live SEC EDGAR Form D capital raise &amp; offering metadata</li>
+                <li>Live EU CORDIS R&amp;D grant &amp; US Treasury federal award analytics</li>
+                <li>Strictly non-contact financial &amp; entity metadata — cancel anytime</li>
               </ul>
             </div>
-            <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_RDHoKJfc7Trd5c6VEfxGBFkMVIaANC4JSemVV2m1XVn">Subscribe to Data API ($29/mo)</a>
+            <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_RDHoKJfc7Trd5c6VEfxGBFkMVIaANC4JSemVV2m1XVn">Subscribe to API ($29/mo)</a>
           </div>
 
           <div class="card">
             <div>
-              <span class="badge">Dedicated Software Package</span>
-              <h3>Dedicated Public-Data Connector &amp; Pipeline License</h3>
-              <div class="price">$499 <small>one-time USD</small></div>
-              <p>Self-contained pure-HTTP data connector software package built to parse your specified public registry or open directory into structured JSON/CSV feeds.</p>
+              <span class="badge badge-live">Non-Contact Research Dataset</span>
+              <h3>US SEC Form D Venture Financing Analytics Dataset</h3>
+              <div class="price">$79 <small>one-time USD</small></div>
+              <p>Structured financial market research snapshot of 100 recent US SEC EDGAR Form D private-placement filings ($1.76B+ combined capital raised).</p>
               <ul class="features">
-                <li>100% public, unauthenticated open-web &amp; registry sources only</li>
-                <li>Delivered as a turnkey software package + schema documentation</li>
-                <li>Clean JSON, UTF-8 CSV, and automated webhook output support</li>
-                <li>Email technical support via support@hexpipelabs.com</li>
+                <li>Official SEC CIK, legal entity name, industry group &amp; jurisdiction</li>
+                <li>Exact offering amount, total USD sold, filing date &amp; SEC EDGAR URL</li>
+                <li>Normalized UTF-8 CSV + Interactive HTML Analytics Dashboard + MD/TXT</li>
+                <li>Strictly non-contact financial filing records (no personal emails/phones)</li>
               </ul>
             </div>
-            <a class="btn btn-secondary" href="https://buy.polar.sh/polar_cl_RDHoKJfc7Trd5c6VEfxGBFkMVIaANC4JSemVV2m1XVn">Order Connector License ($499)</a>
+            <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_RDHoKJfc7Trd5c6VEfxGBFkMVIaANC4JSemVV2m1XVn">Download Dataset ($79)</a>
+          </div>
+
+          <div class="card">
+            <div>
+              <span class="badge badge-live">Non-Contact Research Dataset</span>
+              <h3>EU CORDIS Deep-Tech R&amp;D Grant Analytics Dataset</h3>
+              <div class="price">$49 <small>one-time USD</small></div>
+              <p>Structured European Commission CORDIS open-data research dataset covering 50 non-dilutive EIC Accelerator &amp; Horizon deep-tech R&amp;D grants.</p>
+              <ul class="features">
+                <li>Official CORDIS grant ID, project acronym, funding scheme &amp; topic</li>
+                <li>Total EU EUR grant contribution, country, start/end dates &amp; CORDIS URL</li>
+                <li>Normalized UTF-8 CSV + Interactive HTML Analytics Dashboard + MD/TXT</li>
+                <li>Strictly non-contact institutional R&amp;D funding records</li>
+              </ul>
+            </div>
+            <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_RDHoKJfc7Trd5c6VEfxGBFkMVIaANC4JSemVV2m1XVn">Download Dataset ($49)</a>
           </div>
         </div>
       </div>
@@ -267,70 +250,43 @@
     <section id="api">
       <div class="container">
         <div class="section-head">
-          <h2>Live B2B Data API Quickstart</h2>
-          <p>Authenticate every request with your auto-issued Polar License Key (<code>HEXPIPE-...</code>). Choose JSON or CSV on any endpoint.</p>
+          <h2>Developer REST API Quickstart</h2>
+          <p>Authenticate requests with your Polar-issued License Key (<code>HEXPIPE-...</code>). Receive normalized JSON or CSV directly into Python, TypeScript, BI dashboards, or analytical notebooks.</p>
         </div>
         <pre><code>curl -X GET "https://api.hexpipelabs.workers.dev/v1/sec-form-d?daysBack=30&amp;limit=50&amp;format=json" \
   -H "Authorization: Bearer HEXPIPE-YOUR-LICENSE-KEY"
 
-# Available endpoints:
-# GET /v1/sec-form-d      — Live US SEC EDGAR Form D funded startups
-# GET /v1/ats-jobs        — Live Greenhouse, Lever &amp; Ashby hiring-intent jobs
-# GET /v1/us-federal      — Live US Treasury USAspending.gov contract awards
-# GET /v1/shopify         — Public Shopify store catalog, pricing &amp; contacts
-# GET /v1/woocommerce     — Public WooCommerce store products &amp; ad pixels
-# GET /v1/domain-enrich   — Bulk domain email, social &amp; 7-pixel ad enrichment</code></pre>
+# Normalized Non-Contact Public-Registry Endpoints:
+# GET /v1/sec-form-d      — Official US SEC EDGAR Form D private-placement filing metadata
+# GET /v1/eu-cordis       — Official European Commission CORDIS R&amp;D grant funding records
+# GET /v1/us-federal      — Official US Treasury USAspending.gov federal contract award totals</code></pre>
       </div>
     </section>
 
-    <section id="apify">
+    <section id="registries">
       <div class="container">
         <div class="section-head">
-          <h2>Self-Serve Pay-Per-Event Scrapers (Apify Store)</h2>
-          <p>Prefer pure pay-as-you-go with zero monthly fee? Test our 5 public production Actors directly on Apify Store using Apify's free credit tier.</p>
+          <h2>Official Open Government Data Sources</h2>
+          <p>Every record distributed through HexPipeLabs originates exclusively from open, publicly funded statutory registries intended for market transparency and academic/financial research.</p>
         </div>
         <div class="grid-3">
           <div class="card">
             <div>
-              <h3>Domain Contact &amp; Ad-Pixel Enricher</h3>
-              <p>Extract verified emails, phones, social profiles, tech stack &amp; 7 active ad pixels from any domain list. <strong>$5 / 1k domains</strong>.</p>
+              <h3>US SEC EDGAR Form D</h3>
+              <p>Statutory public Regulation D private-placement notices published by the U.S. Securities and Exchange Commission — parsed into clean financial analytics schemas.</p>
             </div>
-            <a class="btn btn-secondary" href="https://apify.com/hexlabs/domain-contact-tech-enricher" target="_blank" rel="noopener">Open on Apify</a>
           </div>
           <div class="card">
             <div>
-              <h3>Shopify Store Products &amp; Leads</h3>
-              <p>Extract SKUs, pricing, bestsellers, store emails, social links &amp; active ad pixels from Shopify stores. <strong>$1.50 / 1k rows</strong>.</p>
+              <h3>European Commission CORDIS</h3>
+              <p>Open-license European Union Horizon Europe &amp; EIC Accelerator R&amp;D grant awards published by the EU Publications Office for innovation tracking.</p>
             </div>
-            <a class="btn btn-secondary" href="https://apify.com/hexlabs/shopify-store-products-leads-scraper" target="_blank" rel="noopener">Open on Apify</a>
           </div>
           <div class="card">
             <div>
-              <h3>EU Grant &amp; EIC Startup Winners</h3>
-              <p>Pull funded European deep-tech grant recipients from CORDIS with enriched company contacts. <strong>$8 / 1k rows</strong>.</p>
+              <h3>US Treasury USAspending.gov</h3>
+              <p>Official federal contract and grant award disclosures published under the DATA Act — structured by NAICS code, funding agency, and award volume.</p>
             </div>
-            <a class="btn btn-secondary" href="https://apify.com/hexlabs/eu-grant-startup-leads-scraper" target="_blank" rel="noopener">Open on Apify</a>
-          </div>
-          <div class="card">
-            <div>
-              <h3>US FMC Licensed Freight Forwarders</h3>
-              <p>Extract licensed Ocean Transportation Intermediaries (OTIs), NVOCCs &amp; freight forwarders with emails. <strong>$8 / 1k rows</strong>.</p>
-            </div>
-            <a class="btn btn-secondary" href="https://apify.com/hexlabs/us-fmc-freight-forwarders-leads-scraper" target="_blank" rel="noopener">Open on Apify</a>
-          </div>
-          <div class="card">
-            <div>
-              <h3>Vercel Cloud &amp; AI Marketplace Vendors</h3>
-              <p>Extract SaaS &amp; AI integration vendors listed on the Vercel Marketplace with enriched domain contacts. <strong>$8 / 1k rows</strong>.</p>
-            </div>
-            <a class="btn btn-secondary" href="https://apify.com/hexlabs/vercel-cloud-marketplace-vendors-scraper" target="_blank" rel="noopener">Open on Apify</a>
-          </div>
-          <div class="card">
-            <div>
-              <h3>All HexPipeLabs Public Actors</h3>
-              <p>Browse our full Apify publisher profile, live run logs, schemas, and sample output dashboards.</p>
-            </div>
-            <a class="btn btn-primary" href="https://apify.com/hexlabs" target="_blank" rel="noopener">Visit Apify Storefront</a>
           </div>
         </div>
       </div>
@@ -339,38 +295,35 @@
     <section id="policies">
       <div class="container">
         <div class="section-head">
-          <h2>Compliance, Terms &amp; Support</h2>
-          <p>Transparent policies for B2B buyers, compliance teams, and payment processors.</p>
+          <h2>Acceptable Use, Terms &amp; Privacy</h2>
+          <p>Clear boundaries for researchers, developers, analysts, and payment compliance reviews.</p>
         </div>
         <div class="legal-grid">
           <div class="legal-box">
-            <h3>Public Data Sources &amp; Acceptable Use</h3>
+            <h3>Strictly Non-Contact Public Data</h3>
             <p>
-              All HexPipeLabs datasets, APIs, and software connectors access strictly publicly available,
-              unauthenticated B2B and open-government records (US SEC EDGAR Form D filings, European
-              Commission CORDIS grant databases, US Treasury USAspending.gov procurement data, US FMC
-              carrier registries, and public corporate websites). HexPipeLabs never bypasses logins,
-              paywalls, or CAPTCHAs, and never collects personal consumer PII. Buyers must comply with
-              GDPR, CCPA, and CAN-SPAM laws.
+              HexPipeLabs exclusively sells standalone developer API software and non-contact public
+              government financial &amp; R&amp;D research datasets. We do <strong>not</strong> distribute
+              personal contact directories, individual email or phone records, or bespoke consulting
+              services. Zero private logins, paywalls, or consumer PII are ever accessed or stored.
             </p>
           </div>
           <div class="legal-box">
-            <h3>Automated Delivery, Subscriptions &amp; Refunds</h3>
+            <h3>Automated Delivery &amp; Refund Policy</h3>
             <p>
-              Digital datasets and software packages deliver immediately upon checkout via Polar.sh.
-              API subscriptions renew monthly and can be canceled anytime via the Polar Customer Portal.
-              Free 15-row evaluation samples are available prior to purchase. If any delivered dataset
-              is corrupted or software package fails to match its documented schema, HexPipeLabs repairs
-              or replaces it within 24 hours or provides a full refund.
+              All digital datasets and API license keys are delivered automatically and immediately upon
+              checkout through Polar.sh. Monthly API subscriptions may be canceled anytime from the Polar
+              Customer Portal. If any delivered dataset is corrupted or fails to match its documented
+              schema, HexPipeLabs repairs or replaces it within 24 hours or issues a full refund.
             </p>
           </div>
           <div class="legal-box">
-            <h3>Privacy &amp; Customer Support</h3>
+            <h3>Privacy &amp; Support</h3>
             <p>
-              Payments, invoicing, and global VAT/sales tax compliance are handled securely by Polar.sh
-              as Merchant of Record. HexPipeLabs does not store payment card data. For evaluation samples,
-              API onboarding, schema docs, or billing support, contact us anytime at
-              <a href="mailto:support@hexpipelabs.com">support@hexpipelabs.com</a> (typical response under 4 business hours).
+              Payments, tax compliance, and receipts are processed securely by Polar.sh as Merchant of
+              Record. HexPipeLabs never stores customer payment card information. For API documentation,
+              schema questions, or billing support, contact
+              <a href="mailto:support@hexpipelabs.com">support@hexpipelabs.com</a>.
             </p>
           </div>
         </div>
@@ -380,11 +333,10 @@
 
   <footer>
     <div class="container footer-row">
-      <div>&copy; 2026 HexPipeLabs. Public-Registry Market Intelligence &amp; Developer Data APIs.</div>
+      <div>&copy; 2026 HexPipeLabs. Public-Registry Financial &amp; R&amp;D Market Intelligence Software.</div>
       <div>
         Support: <a href="mailto:support@hexpipelabs.com">support@hexpipelabs.com</a> &nbsp;|&nbsp;
-        <a href="https://buy.polar.sh/polar_cl_RDHoKJfc7Trd5c6VEfxGBFkMVIaANC4JSemVV2m1XVn">Checkout</a> &nbsp;|&nbsp;
-        <a href="https://apify.com/hexlabs" target="_blank" rel="noopener">Apify Store</a>
+        <a href="https://buy.polar.sh/polar_cl_RDHoKJfc7Trd5c6VEfxGBFkMVIaANC4JSemVV2m1XVn">Checkout</a>
       </div>
     </div>
   </footer>
