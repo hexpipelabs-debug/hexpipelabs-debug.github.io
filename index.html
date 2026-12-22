@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HexPipeLabs — B2B Lead Intelligence Datasets, Live Data APIs &amp; Custom Scrapers</title>
+  <meta name="description" content="Real-time B2B data engineering studio supplying US SEC Form D funding datasets, EU EIC grant startups, live REST APIs, Pay-Per-Event Apify scrapers, and 48-hour custom pipelines." />
+  <style>
+    :root {
+      --bg: #080b12;
+      --surface: #0f1420;
+      --surface-2: #151c2c;
+      --border: #1f2a40;
+      --text: #e6edf7;
+      --muted: #93a4c3;
+      --accent: #00e5ff;
+      --accent-2: #7c5cff;
+      --green: #10b981;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(1200px 600px at 80% -10%, rgba(124,92,255,0.16), transparent 60%),
+                  radial-gradient(900px 500px at 10% 0%, rgba(0,229,255,0.12), transparent 55%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(8,11,18,0.82);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em; color: #fff;
+    }
+    .brand-mark {
+      width: 30px; height: 30px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid; place-items: center; font-weight: 900; color: #060911; font-size: 0.9rem;
+    }
+    .nav-links { display: flex; gap: 24px; align-items: center; font-size: 0.92rem; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: #fff; text-decoration: none; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: 10px; font-weight: 600; font-size: 0.93rem;
+      border: 1px solid transparent; transition: 0.18s ease; cursor: pointer;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #38bdf8);
+      color: #061018;
+    }
+    .btn-primary:hover { filter: brightness(1.08); text-decoration: none; transform: translateY(-1px); }
+    .btn-secondary {
+      background: var(--surface-2); color: var(--text); border-color: var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--accent); color: #fff; text-decoration: none; }
+
+    .hero { padding: 84px 0 64px; text-align: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(0,229,255,0.08); border: 1px solid rgba(0,229,255,0.28);
+      color: var(--accent); font-size: 0.82rem; font-weight: 600; margin-bottom: 22px;
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.6vw, 3.45rem);
+      line-height: 1.12; letter-spacing: -0.03em; max-width: 860px; margin: 0 auto 20px;
+    }
+    .hero p {
+      color: var(--muted); font-size: 1.08rem; max-width: 680px; margin: 0 auto 32px;
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+    .stats {
+      margin-top: 52px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+    }
+    .stat {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; text-align: left;
+    }
+    .stat strong { display: block; font-size: 1.5rem; color: #fff; letter-spacing: -0.02em; }
+    .stat span { color: var(--muted); font-size: 0.85rem; }
+
+    section { padding: 64px 0; border-top: 1px solid rgba(31,42,64,0.6); }
+    .section-head { margin-bottom: 34px; }
+    .section-head h2 { font-size: 1.9rem; letter-spacing: -0.025em; margin-bottom: 8px; }
+    .section-head p { color: var(--muted); max-width: 660px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 26px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .card.featured {
+      border-color: rgba(0,229,255,0.45);
+      box-shadow: 0 0 36px rgba(0,229,255,0.08);
+    }
+    .badge {
+      display: inline-block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; padding: 4px 10px; border-radius: 999px;
+      background: rgba(124,92,255,0.18); color: #c4b5fd; margin-bottom: 12px; width: fit-content;
+    }
+    .badge-live { background: rgba(16,185,129,0.16); color: #6ee7b7; }
+    .price { font-size: 2rem; font-weight: 800; color: #fff; margin: 10px 0 6px; }
+    .price small { font-size: 0.9rem; font-weight: 500; color: var(--muted); }
+    .card h3 { font-size: 1.18rem; margin-bottom: 8px; color: #fff; }
+    .card p { color: var(--muted); font-size: 0.93rem; margin-bottom: 16px; }
+    .features { list-style: none; margin-bottom: 22px; display: grid; gap: 8px; }
+    .features li { font-size: 0.9rem; color: #c7d4ea; padding-left: 20px; position: relative; }
+    .features li::before {
+      content: "✓"; color: var(--green); font-weight: 800; position: absolute; left: 0;
+    }
+
+    pre {
+      background: #060910; border: 1px solid var(--border); border-radius: 12px;
+      padding: 18px; overflow-x: auto; font-size: 0.86rem; color: #a5f3fc; line-height: 1.55;
+    }
+    .legal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .legal-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px;
+    }
+    .legal-box h3 { font-size: 1rem; margin-bottom: 8px; color: #fff; }
+    .legal-box p { font-size: 0.87rem; color: var(--muted); }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 36px 0 48px;
+      color: var(--muted); font-size: 0.88rem;
+    }
+    .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+
+    @media (max-width: 860px) {
+      .stats, .grid-2, .grid-3, .legal-grid { grid-template-columns: 1fr; }
+      .nav-links a:not(.btn) { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="brand-mark">HP</div>
+        <span>HexPipeLabs</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#products">Products &amp; Pricing</a>
+        <a href="#api">Live REST API</a>
+        <a href="#apify">Apify Scrapers</a>
+        <a href="#policies">Compliance &amp; Policies</a>
+        <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_RDHoKJfc7Trd5c6VEfxGBFkMVIaANC4JSemVV2m1XVn">Buy Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="border-top:none;">
+      <div class="container">
+        <div class="pill">100% Public Registries &amp; Live Web Extraction • Instant Digital Delivery</div>
+        <h1>Fresh B2B Lead Datasets, Live Data APIs &amp; Custom Scrapers</h1>
+        <p>
+          HexPipeLabs is a B2B data engineering studio delivering freshly filed US SEC Form D startups,
+          EU EIC Accelerator grant winners, live REST data feeds, Pay-Per-Event Apify Actors, and
+          48-hour custom data pipelines.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_RDHoKJfc7Trd5c6VEfxGBFkMVIaANC4JSemVV2m1XVn">View Products &amp; Checkout</a>
+          <a class="btn btn-secondary" href="https://apify.com/hexlabs" target="_blank" rel="noopener">Run Free Live Scrapers on Apify</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>4 Formats</strong><span>CSV, Interactive HTML, MD &amp; TXT</span></div>
+          <div class="stat"><strong>Instant Access</strong><span>Auto ZIP downloads &amp; API keys via Polar</span></div>
+          <div class="stat"><strong>5 Public Actors</strong><span>Live Pay-Per-Event scrapers on Apify Store</span></div>
+          <div class="stat"><strong>48h Delivery</strong><span>Custom pure-HTTP scrapers &amp; pipelines</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="products">
+      <div class="container">
+        <div class="section-head">
+          <h2>Products &amp; Transparent USD Pricing</h2>
+          <p>Secure global checkout handled by Polar.sh (Merchant of Record) with instant digital fulfillment, automated license keys, and tax-compliant invoices.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card featured">
+            <div>
+              <span class="badge badge-live">Instant Download Pack</span>
+              <h3>US SEC Form D Freshly Funded Startups Pack (100 Companies)</h3>
+              <div class="price">$79 <small>one-time USD</small></div>
+              <p>100 freshly funded US operating startups extracted directly from live SEC EDGAR Form D filings ($1.76B+ combined capital raised).</p>
+              <ul class="features">
+                <li>Exact USD raised, offering size, filing date &amp; official SEC URL</li>
+                <li>Named founders &amp; executives, HQ city/state &amp; business phone</li>
+                <li>CRM-ready UTF-8 CSV + Interactive Dark-Mode HTML Dashboard + MD/TXT</li>
+                <li>Instant ZIP download delivered automatically via Polar.sh</li>
+              </ul>
+            </div>
+            <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_RDHoKJfc7Trd5c6VEfxGBFkMVIaANC4JSemVV2m1XVn">Get US SEC Form D Pack ($79)</a>
+          </div>
+
+          <div class="card">
+            <div>
+              <span class="badge badge-live">Instant Download Pack</span>
+              <h3>EU EIC Grant Deep-Tech Startups Pack (50 Funded Companies)</h3>
+              <div class="price">$49 <small>one-time USD</small></div>
+              <p>50 newly funded European deep-tech &amp; SaaS companies awarded €250k–€2.5M non-dilutive European Commission EIC Accelerator grants.</p>
+              <ul class="features">
+                <li>Official CORDIS grant amounts, project summary &amp; country</li>
+                <li>Company websites, verified business emails &amp; domain signals</li>
+                <li>Delivered as CSV + Interactive HTML Dashboard + Markdown + TXT</li>
+                <li>Instant ZIP download delivered automatically via Polar.sh</li>
+              </ul>
+            </div>
+            <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_RDHoKJfc7Trd5c6VEfxGBFkMVIaANC4JSemVV2m1XVn">Get EU EIC Startups Pack ($49)</a>
+          </div>
+
+          <div class="card">
+            <div>
+              <span class="badge">Subscription API</span>
+              <h3>HexPipeLabs B2B Data API — Starter Access</h3>
+              <div class="price">$29 <small>/ month USD</small></div>
+              <p>Automated live JSON &amp; CSV REST API with 10,000 monthly credits and instant Polar License Key provisioning (<code>HEXPIPE-...</code>).</p>
+              <ul class="features">
+                <li>Live endpoints: SEC Form D, ATS Hiring Jobs, US Federal Awards</li>
+                <li>Shopify &amp; WooCommerce store catalog &amp; ad-pixel enrichment</li>
+                <li>1-click CSV &amp; JSON responses ready for Clay, n8n, Make &amp; CRMs</li>
+                <li>Cancel anytime directly from the Polar customer portal</li>
+              </ul>
+            </div>
+            <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_RDHoKJfc7Trd5c6VEfxGBFkMVIaANC4JSemVV2m1XVn">Subscribe to Data API ($29/mo)</a>
+          </div>
+
+          <div class="card">
+            <div>
+              <span class="badge">Dedicated Build</span>
+              <h3>Custom Scraper &amp; Private Data Pipeline Build</h3>
+              <div class="price">$499 <small>one-time USD</small></div>
+              <p>Bespoke pure-HTTP scraper or private webhook feed engineered to your exact public website, directory, or B2B niche within 48 hours.</p>
+              <ul class="features">
+                <li>Free 10-row live proof sample delivered before build kickoff</li>
+                <li>Clean schema with email, ad-pixel &amp; tech-stack enrichment</li>
+                <li>Delivered as CSV, JSON, private REST endpoint, or scheduled feed</li>
+                <li>Direct email engineering support via hexpipelabs@gmail.com</li>
+              </ul>
+            </div>
+            <a class="btn btn-secondary" href="https://buy.polar.sh/polar_cl_RDHoKJfc7Trd5c6VEfxGBFkMVIaANC4JSemVV2m1XVn">Order Custom Build ($499)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="api">
+      <div class="container">
+        <div class="section-head">
+          <h2>Live B2B Data API Quickstart</h2>
+          <p>Authenticate every request with your auto-issued Polar License Key (<code>HEXPIPE-...</code>). Choose JSON or CSV on any endpoint.</p>
+        </div>
+        <pre><code>curl -X GET "https://api.hexpipelabs.workers.dev/v1/sec-form-d?daysBack=30&amp;limit=50&amp;format=json" \
+  -H "Authorization: Bearer HEXPIPE-YOUR-LICENSE-KEY"
+
+# Available endpoints:
+# GET /v1/sec-form-d      — Live US SEC EDGAR Form D funded startups
+# GET /v1/ats-jobs        — Live Greenhouse, Lever &amp; Ashby hiring-intent jobs
+# GET /v1/us-federal      — Live US Treasury USAspending.gov contract awards
+# GET /v1/shopify         — Public Shopify store catalog, pricing &amp; contacts
+# GET /v1/woocommerce     — Public WooCommerce store products &amp; ad pixels
+# GET /v1/domain-enrich   — Bulk domain email, social &amp; 7-pixel ad enrichment</code></pre>
+      </div>
+    </section>
+
+    <section id="apify">
+      <div class="container">
+        <div class="section-head">
+          <h2>Self-Serve Pay-Per-Event Scrapers (Apify Store)</h2>
+          <p>Prefer pure pay-as-you-go with zero monthly fee? Test our 5 public production Actors directly on Apify Store using Apify's free credit tier.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div>
+              <h3>Domain Contact &amp; Ad-Pixel Enricher</h3>
+              <p>Extract verified emails, phones, social profiles, tech stack &amp; 7 active ad pixels from any domain list. <strong>$5 / 1k domains</strong>.</p>
+            </div>
+            <a class="btn btn-secondary" href="https://apify.com/hexlabs/domain-contact-tech-enricher" target="_blank" rel="noopener">Open on Apify</a>
+          </div>
+          <div class="card">
+            <div>
+              <h3>Shopify Store Products &amp; Leads</h3>
+              <p>Extract SKUs, pricing, bestsellers, store emails, social links &amp; active ad pixels from Shopify stores. <strong>$1.50 / 1k rows</strong>.</p>
+            </div>
+            <a class="btn btn-secondary" href="https://apify.com/hexlabs/shopify-store-products-leads-scraper" target="_blank" rel="noopener">Open on Apify</a>
+          </div>
+          <div class="card">
+            <div>
+              <h3>EU Grant &amp; EIC Startup Winners</h3>
+              <p>Pull funded European deep-tech grant recipients from CORDIS with enriched company contacts. <strong>$8 / 1k rows</strong>.</p>
+            </div>
+            <a class="btn btn-secondary" href="https://apify.com/hexlabs/eu-grant-startup-leads-scraper" target="_blank" rel="noopener">Open on Apify</a>
+          </div>
+          <div class="card">
+            <div>
+              <h3>US FMC Licensed Freight Forwarders</h3>
+              <p>Extract licensed Ocean Transportation Intermediaries (OTIs), NVOCCs &amp; freight forwarders with emails. <strong>$8 / 1k rows</strong>.</p>
+            </div>
+            <a class="btn btn-secondary" href="https://apify.com/hexlabs/us-fmc-freight-forwarders-leads-scraper" target="_blank" rel="noopener">Open on Apify</a>
+          </div>
+          <div class="card">
+            <div>
+              <h3>Vercel Cloud &amp; AI Marketplace Vendors</h3>
+              <p>Extract SaaS &amp; AI integration vendors listed on the Vercel Marketplace with enriched domain contacts. <strong>$8 / 1k rows</strong>.</p>
+            </div>
+            <a class="btn btn-secondary" href="https://apify.com/hexlabs/vercel-cloud-marketplace-vendors-scraper" target="_blank" rel="noopener">Open on Apify</a>
+          </div>
+          <div class="card">
+            <div>
+              <h3>All HexPipeLabs Public Actors</h3>
+              <p>Browse our full Apify publisher profile, live run logs, schemas, and sample output dashboards.</p>
+            </div>
+            <a class="btn btn-primary" href="https://apify.com/hexlabs" target="_blank" rel="noopener">Visit Apify Storefront</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="policies">
+      <div class="container">
+        <div class="section-head">
+          <h2>Compliance, Terms &amp; Support</h2>
+          <p>Transparent policies for B2B buyers, compliance teams, and payment processors.</p>
+        </div>
+        <div class="legal-grid">
+          <div class="legal-box">
+            <h3>Public Data Sources &amp; Compliance</h3>
+            <p>
+              All HexPipeLabs datasets, APIs, and scrapers collect strictly publicly accessible B2B records
+              (US SEC EDGAR Form D filings, European Commission CORDIS grants, US Treasury USAspending.gov,
+              US FMC registries, public company websites, public ATS job boards, and public storefronts).
+              No private logins, personal consumer data, or non-public records are collected. Buyers are
+              responsible for GDPR, CCPA, and CAN-SPAM compliance in their outreach.
+            </p>
+          </div>
+          <div class="legal-box">
+            <h3>Delivery, Subscriptions &amp; Refunds</h3>
+            <p>
+              Digital Lead Packs deliver immediately upon checkout via Polar.sh. API subscriptions renew
+              monthly and may be canceled anytime from the Polar Customer Portal. Because digital datasets
+              cannot be returned once downloaded, free 15-row samples are provided upon request prior to
+              purchase. If a delivered file is corrupted or a custom build fails to match its written spec,
+              HexPipeLabs repairs or replaces it within 24 hours or issues a full refund.
+            </p>
+          </div>
+          <div class="legal-box">
+            <h3>Privacy &amp; Customer Support</h3>
+            <p>
+              Payments, invoicing, and global VAT/sales tax handling are processed securely by Polar.sh as
+              Merchant of Record. HexPipeLabs does not store customer credit card numbers. For free samples,
+              custom scraper specifications, API onboarding, or billing support, contact us anytime at
+              <a href="mailto:hexpipelabs@gmail.com">hexpipelabs@gmail.com</a> (typical response under 4 business hours).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>&copy; 2026 HexPipeLabs. B2B Data Engineering Studio.</div>
+      <div>
+        Support: <a href="mailto:hexpipelabs@gmail.com">hexpipelabs@gmail.com</a> &nbsp;|&nbsp;
+        <a href="https://buy.polar.sh/polar_cl_RDHoKJfc7Trd5c6VEfxGBFkMVIaANC4JSemVV2m1XVn">Checkout</a> &nbsp;|&nbsp;
+        <a href="https://apify.com/hexlabs" target="_blank" rel="noopener">Apify Store</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
